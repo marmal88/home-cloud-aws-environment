@@ -1,0 +1,25 @@
+repos:
+
+  # - id: infracost_breakdown
+  #   name: Infracost breakdown
+  #   description: Check terraform infrastructure cost
+  #   entry: hooks/infracost_breakdown.sh
+  #   language: script
+  #   require_serial: true
+  #   files: \.(tf|tofu|tfvars|hcl)$
+  #   exclude: \.terraform/.*$
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.104.0
+    hooks:
+    - id: terraform_fmt
+    - id: terraform_tflint
+      args:
+        - '--args=--disable-rule=terraform_required_version'
+        - '--args=--disable-rule=terraform_required_providers'
+    - id: terragrunt_fmt
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+    - id: check-json
